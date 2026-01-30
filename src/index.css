@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 
+      LIGHT MODE - "Unicorn Startup"
+      Crisp, Clean, Airy.
+    */
+    --background: 210 40% 98%;
+    /* #f8fafc */
+    --foreground: 222 47% 11%;
+    /* #0f172a */
+
+    --card: 0 0% 100%;
+    /* Pure White */
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary: "Infinity Teal" - A deep, rich Emerald-Teal fusion */
+    --primary: 173 80% 30%;
+    /* Deeper, more blue-green than generic grass green */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 222 47% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 173 30% 96%;
+    /* Subtle tint of primary */
+    --accent-foreground: 173 80% 30%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 173 80% 40%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* 
+      DARK MODE - "Premium Fintech"
+      Deep, Immersive, Cool.
+    */
+    --background: 224 71% 4%;
+    /* #020617 - Very dark blue */
+    --foreground: 210 40% 98%;
+
+    --card: 224 71% 6%;
+    /* Slightly lighter dark */
+    --card-foreground: 210 40% 98%;
+
+    --popover: 224 71% 4%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 173 80% 48%;
+    /* Luminous Teal-Emerald */
+    --primary-foreground: 173 100% 98%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 15%;
+    --input: 217 33% 15%;
+    --ring: 158 82% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased transition-colors duration-500 selection:bg-primary/20 selection:text-primary;
+    font-family: var(--font-sans);
+  }
+
+  /* 
+    DYNAMIC BACKGROUNDS 
+    Using ::before to allow smooth transitioning of background images 
+  */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    transition: opacity 0.5s ease-in-out;
+    background-size: 200% 200%;
+    animation: gradient-animation 15s ease infinite;
+    pointer-events: none;
+  }
+
+  /* Light Mode Background: Airy "Aurora" */
+  :root body::before {
+    background-image:
+      radial-gradient(circle at 0% 0%, hsla(210, 100%, 96%, 0.8) 0%, transparent 50%),
+      radial-gradient(circle at 100% 100%, hsla(160, 100%, 96%, 0.8) 0%, transparent 50%);
+    opacity: 1;
+  }
+
+  /* Dark Mode Background: Deep "Nebula" */
+  .dark body::before {
+    background-image:
+      radial-gradient(circle at 15% 50%, hsla(220, 40%, 8%, 1) 0%, transparent 50%),
+      radial-gradient(circle at 85% 30%, hsla(158, 40%, 10%, 0.4) 0%, transparent 50%);
+    opacity: 1;
+  }
+}
+
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@layer components {
+
+  /* 
+    UNIVERSAL GLASS UTILITY 
+    Adapts perfectly to both light and dark modes.
+  */
+  .glass-panel {
+    @apply bg-background/60 backdrop-blur-xl border border-border/50 shadow-xl transition-all duration-300;
+  }
+
+  .glass-card {
+    @apply transition-all duration-300 border border-border/40;
+    /* Light Mode: White tint */
+    @apply bg-white/40 hover:bg-white/60 shadow-sm hover:shadow-md;
+  }
+
+  .dark .glass-card {
+    /* Dark Mode: Black tint */
+    @apply bg-white/[0.03] hover:bg-white/[0.06] shadow-none hover:shadow-none;
+  }
+
+  /* 
+    GLOW EFFECTS
+    Subtle in light mode, luminous in dark mode.
+  */
+  .glow-text {
+    @apply transition-all duration-300;
+  }
+
+  .dark .glow-text {
+    text-shadow: 0 0 15px hsla(var(--primary), 0.4);
+  }
+
+  .glow-box {
+    @apply transition-all duration-300;
+  }
+
+  .glow-box:hover {
+    @apply border-primary/30;
+    box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.1);
+    /* Light mode shadow */
+  }
+
+  .dark .glow-box:hover {
+    box-shadow: 0 0 25px -5px hsla(var(--primary), 0.15);
+    /* Dark mode glow */
+  }
+
+  /* Table Styles */
+  .grid-table {
+    @apply w-full text-sm;
+  }
+
+  .grid-table th {
+    @apply text-left text-xs uppercase tracking-wider text-muted-foreground font-medium py-2 px-3 border-b border-border;
+  }
+
+  .grid-table td {
+    @apply py-2 px-3 border-b border-border;
+  }
+
+  .grid-table tr:hover td {
+    @apply bg-muted/50;
+  }
+}
